@@ -66,9 +66,6 @@ export const MuscleGroupListScreen: React.FC<Props> = ({ route, navigation }) =>
         <View style={styles.cardLeft}>
           <View style={styles.cardTextContainer}>
             <BodyText style={styles.cardTitle}>{group.name}</BodyText>
-            <BodyText style={[styles.sessionCount, isActive && { color: colors.accent.primary }]}>
-              Today's Sets: {setsToday}
-            </BodyText>
           </View>
         </View>
         <LucideIcons.ArrowRight color={isActive ? colors.accent.primary : colors.text.tertiary} size={20} />
@@ -219,11 +216,6 @@ const styles = StyleSheet.create({
   cardTitle: {
     fontSize: 18,
     fontWeight: '700',
-  },
-  sessionCount: {
-    fontSize: 13,
-    color: '#7C4DFF',
-    fontWeight: '600',
   },
   fixedBottomContainer: {
     position: 'absolute',

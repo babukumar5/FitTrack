@@ -150,16 +150,16 @@ export const ExerciseListScreen: React.FC<Props> = ({ route, navigation }) => {
             pressed && { opacity: 0.8, transform: [{ scale: 0.98 }] } // Simple pressed state
           ]}>
             
-            <View style={styles.cardHeader}>
-              <BodyText style={styles.cardTitle}>{exercise.name}</BodyText>
-            </View>
-            
-            <View style={styles.counterRow}>
-              <View style={styles.setsInfo}>
-                <BodyText style={styles.setsLabel}>Today's Sets</BodyText>
-                <Animated.Text style={[styles.setsNumber, isActive && { color: colors.accent.primary }]}>
-                  {setsCompleted}
-                </Animated.Text>
+            <View style={styles.cardContentRow}>
+              <View style={styles.cardInfoColumn}>
+                <BodyText style={styles.cardTitle} numberOfLines={1}>{exercise.name}</BodyText>
+                
+                <View style={styles.setsInfoContainer}>
+                  <BodyText style={styles.setsLabel}>TODAY'S</BodyText>
+                  <Animated.Text style={[styles.setsNumber, isActive && { color: colors.accent.primary }]}>
+                    {setsCompleted}
+                  </Animated.Text>
+                </View>
               </View>
               
               <View style={styles.controls}>
@@ -171,8 +171,9 @@ export const ExerciseListScreen: React.FC<Props> = ({ route, navigation }) => {
                   }}
                   disabled={setsCompleted === 0}
                   activeOpacity={0.7}
+                  hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
                 >
-                  <LucideIcons.Minus color={setsCompleted > 0 ? colors.text.primary : colors.text.tertiary} size={24} />
+                  <LucideIcons.Minus color={setsCompleted > 0 ? colors.text.primary : colors.text.tertiary} size={22} />
                 </TouchableOpacity>
                 
                 <TouchableOpacity 
@@ -182,13 +183,13 @@ export const ExerciseListScreen: React.FC<Props> = ({ route, navigation }) => {
                     incrementSet(exercise.id, muscleGroupId, categoryId);
                   }}
                   activeOpacity={0.7}
+                  hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
                 >
-                  <LucideIcons.Plus color="#FFFFFF" size={24} />
+                  <LucideIcons.Plus color="#FFFFFF" size={22} />
                 </TouchableOpacity>
               </View>
             </View>
 
-            <Spacer size="sm" />
             <AnimatedProgressBar sets={setsCompleted} color={colors.accent.primary} />
             
           </Animated.View>
@@ -425,7 +426,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255,255,255,0.1)',
   },
   exercisesContainer: {
-    gap: 16,
+    gap: 12,
   },
   emptyText: {
     textAlign: 'center',
@@ -433,67 +434,69 @@ const styles = StyleSheet.create({
     color: 'rgba(255, 255, 255, 0.5)',
   },
   card: {
-    padding: 20,
-    borderRadius: 24,
+    paddingTop: 16,
+    paddingHorizontal: 16,
+    paddingBottom: 10,
+    borderRadius: 16,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.1,
     shadowRadius: 10,
-    gap: 16,
   },
-  cardHeader: {
+  cardContentRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    marginBottom: 10,
+  },
+  cardInfoColumn: {
+    flex: 1,
+    gap: 4,
+    paddingRight: 12,
   },
   cardTitle: {
-    fontSize: 20,
+    fontSize: 16,
     fontWeight: '800',
-    flex: 1,
+    color: '#FFFFFF',
   },
-  counterRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-end',
-  },
-  setsInfo: {
-    gap: 2,
+  setsInfoContainer: {
+    flexDirection: 'column',
+    justifyContent: 'flex-start',
   },
   setsLabel: {
-    fontSize: 14,
+    fontSize: 10,
     fontWeight: '600',
     color: 'rgba(255,255,255,0.5)',
     textTransform: 'uppercase',
     letterSpacing: 0.5,
+    marginBottom: 2,
   },
   setsNumber: {
-    fontSize: 42,
-    fontWeight: '900',
+    fontSize: 22,
+    fontWeight: '800',
     color: '#FFFFFF',
-    lineHeight: 48,
   },
   controls: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 16,
-    paddingBottom: 4,
+    gap: 12,
   },
   controlBtn: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
+    width: 46,
+    height: 46,
+    borderRadius: 23,
     alignItems: 'center',
     justifyContent: 'center',
   },
   progressBarContainer: {
-    height: 8,
+    height: 4,
     backgroundColor: 'rgba(255,255,255,0.05)',
-    borderRadius: 4,
+    borderRadius: 2,
     overflow: 'hidden',
-    marginTop: 8,
+    width: '100%',
   },
   progressBarFill: {
     height: '100%',
-    borderRadius: 4,
+    borderRadius: 2,
   },
   fixedBottomContainer: {
     position: 'absolute',
